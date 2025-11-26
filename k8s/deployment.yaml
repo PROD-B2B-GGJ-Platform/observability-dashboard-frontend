@@ -1,0 +1,27 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: observability-dashboard-frontend
+  namespace: frontend-cluster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: observability-dashboard-frontend
+  template:
+    metadata:
+      labels:
+        app: observability-dashboard-frontend
+    spec:
+      containers:
+      - name: observability-dashboard-frontend
+        image: ghcr.io/prod-b2b-ggj-platform/observability-dashboard-frontend:10.0.0.1
+        ports:
+        - containerPort: 3020
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
